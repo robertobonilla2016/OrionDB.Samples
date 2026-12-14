@@ -6,7 +6,7 @@ El código de los ejemplos es libre (licencia MIT). El motor OrionDB es gratuito
 
 | Ejemplo | Plataforma | Qué muestra |
 |---|---|---|
-| [MauiTestOrionDB](MauiTestOrionDB/) | .NET MAUI · Android | Login y 4 CRUD (Categorías, Productos, Clientes, Proveedores) con llaves foráneas, `UNIQUE`, `CHECK`, `DECIMAL` y búsqueda sin acentos |
+| [MauiTestOrionDB](MauiTestOrionDB/) | .NET MAUI · Android | Login y 4 CRUD (Categorías, Productos, Clientes, Proveedores) con llaves foráneas, `UNIQUE`, `CHECK`, `DECIMAL` y búsqueda sin acentos. **[Guía del código](MauiTestOrionDB/GUIA.md)** · [Code guide (EN)](MauiTestOrionDB/GUIDE.en.md) |
 
 ## Descargas
 
@@ -20,3 +20,7 @@ En [Releases](../../releases) está cada ejemplo en `.zip` y, cuando aplica, el 
 ## Nota sobre el paquete OrionDB.Data
 
 Mientras `OrionDB.Data` se publica en nuget.org, cada ejemplo trae el paquete en su carpeta `nuget-local`, declarada en su `nuget.config`. No hace falta configurar nada: se restaura solo al compilar.
+
+---
+
+**English:** code samples for **OrionDB**, the embedded database for .NET (single `.oriondb` file, exact decimals, free encryption, no native binaries). Sample code is MIT; the OrionDB engine is freeware under its own EULA. Start with the [MauiTestOrionDB code guide](MauiTestOrionDB/GUIDE.en.md).

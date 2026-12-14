@@ -6,6 +6,8 @@ App .NET MAUI (objetivo principal **Android**) de prueba para **OrionDB**: login
 - **Menú:** Inicio (totales por tabla) + Categorías, Productos, Clientes y Proveedores. Cada uno lista, busca, crea, edita y elimina (tocar una fila para editar; deslizar a la izquierda o el botón *Eliminar* para borrar).
 - **Base de datos:** archivo `tienda.oriondb` en `FileSystem.AppDataDirectory` (en Android: `/data/data/com.orionsoftwareconsulting.mauitestoriondb/files/`). Se crea sola con datos de ejemplo la primera vez.
 
+📘 **[Guía del código paso a paso](GUIA.md)**: cómo se usa cada método de OrionDB en este ejemplo (conexión, parámetros, consultas, INSERT/UPDATE/DELETE, transacciones, errores, pantallas). · **[Code guide in English](GUIDE.en.md)**
+
 **Probarlo sin compilar:** descarga `MauiTestOrionDB.apk` de [Releases](../../../releases) e instálalo en un teléfono Android 5.0 o superior (hay que permitir "instalar apps de origen desconocido").
 
 <p>
