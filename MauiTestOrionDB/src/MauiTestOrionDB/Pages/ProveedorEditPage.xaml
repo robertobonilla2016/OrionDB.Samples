@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.ProveedorEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Proveedor">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Nombre *" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" AutomationId="Nombre" MaxLength="120" />
+
+            <Label Text="Contacto" FontAttributes="Bold" />
+            <Entry x:Name="ContactoEntry" AutomationId="Contacto" MaxLength="120" />
+
+            <Label Text="Teléfono" FontAttributes="Bold" />
+            <Entry x:Name="TelefonoEntry" AutomationId="Telefono" Keyboard="Telephone" MaxLength="30" />
+
+            <Label Text="Correo" FontAttributes="Bold" />
+            <Entry x:Name="EmailEntry" AutomationId="Email" Keyboard="Email" MaxLength="120" />
+
+            <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                <Switch x:Name="ActivoSwitch" AutomationId="Activo" />
+                <Label Text="Activo" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button Text="Guardar" AutomationId="Guardar" Clicked="OnGuardar" Margin="0,16,0,0" />
+            <Button x:Name="EliminarButton" Text="Eliminar" AutomationId="Eliminar" Clicked="OnEliminar"
+                    BackgroundColor="#DC2626" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

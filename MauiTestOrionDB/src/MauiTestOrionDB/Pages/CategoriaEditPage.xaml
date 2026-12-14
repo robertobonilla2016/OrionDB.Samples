@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.CategoriaEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Categoría">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Nombre *" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" AutomationId="Nombre" MaxLength="80" />
+
+            <Label Text="Descripción" FontAttributes="Bold" />
+            <Editor x:Name="DescripcionEditor" AutomationId="Descripcion" AutoSize="TextChanges" MinimumHeightRequest="80" />
+
+            <Button Text="Guardar" AutomationId="Guardar" Clicked="OnGuardar" Margin="0,16,0,0" />
+            <Button x:Name="EliminarButton" Text="Eliminar" AutomationId="Eliminar" Clicked="OnEliminar"
+                    BackgroundColor="#DC2626" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

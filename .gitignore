@@ -1,0 +1,18 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.binlog
+artifacts/
+
+# Llaves de firma: nunca en el repositorio
+*.keystore
+*.jks
+*.pfx
+*.snk
+
+# Sistema
+Thumbs.db
+.DS_Store

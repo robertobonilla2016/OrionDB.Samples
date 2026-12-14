@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.ProductoEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Producto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Código *" FontAttributes="Bold" />
+            <Entry x:Name="CodigoEntry" AutomationId="Codigo" MaxLength="30" />
+
+            <Label Text="Nombre *" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" AutomationId="Nombre" MaxLength="120" />
+
+            <Label Text="Categoría *" FontAttributes="Bold" />
+            <Picker x:Name="CategoriaPicker" AutomationId="Categoria" Title="Elige una categoría" />
+
+            <Label Text="Proveedor" FontAttributes="Bold" />
+            <Picker x:Name="ProveedorPicker" AutomationId="Proveedor" Title="(sin proveedor)" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Precio ($) *" FontAttributes="Bold" />
+                    <Entry x:Name="PrecioEntry" AutomationId="Precio" Keyboard="Numeric" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" Spacing="8">
+                    <Label Text="Existencia *" FontAttributes="Bold" />
+                    <Entry x:Name="ExistenciaEntry" AutomationId="Existencia" Keyboard="Numeric" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <HorizontalStackLayout Spacing="8" Margin="0,8,0,0">
+                <Switch x:Name="ActivoSwitch" AutomationId="Activo" />
+                <Label Text="Activo" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <Button Text="Guardar" AutomationId="Guardar" Clicked="OnGuardar" Margin="0,16,0,0" />
+            <Button x:Name="EliminarButton" Text="Eliminar" AutomationId="Eliminar" Clicked="OnEliminar"
+                    BackgroundColor="#DC2626" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

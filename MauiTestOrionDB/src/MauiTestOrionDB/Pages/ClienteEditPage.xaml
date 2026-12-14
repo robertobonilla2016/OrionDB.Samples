@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.ClienteEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Cliente">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Label Text="Nombre *" FontAttributes="Bold" />
+            <Entry x:Name="NombreEntry" AutomationId="Nombre" MaxLength="120" />
+
+            <Label Text="Documento (DUI/NIT)" FontAttributes="Bold" />
+            <Entry x:Name="DocumentoEntry" AutomationId="Documento" MaxLength="20" />
+
+            <Label Text="Teléfono" FontAttributes="Bold" />
+            <Entry x:Name="TelefonoEntry" AutomationId="Telefono" Keyboard="Telephone" MaxLength="30" />
+
+            <Label Text="Correo" FontAttributes="Bold" />
+            <Entry x:Name="EmailEntry" AutomationId="Email" Keyboard="Email" MaxLength="120" />
+
+            <Label Text="Dirección" FontAttributes="Bold" />
+            <Editor x:Name="DireccionEditor" AutomationId="Direccion" AutoSize="TextChanges" MinimumHeightRequest="60" />
+
+            <Label Text="Límite de crédito ($)" FontAttributes="Bold" />
+            <Entry x:Name="LimiteEntry" AutomationId="Limite" Keyboard="Numeric" />
+
+            <Label x:Name="FechaLabel" FontSize="12" TextColor="{StaticResource Gray500}" />
+
+            <Button Text="Guardar" AutomationId="Guardar" Clicked="OnGuardar" Margin="0,16,0,0" />
+            <Button x:Name="EliminarButton" Text="Eliminar" AutomationId="Eliminar" Clicked="OnEliminar"
+                    BackgroundColor="#DC2626" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

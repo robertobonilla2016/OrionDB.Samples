@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.ProductosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:m="clr-namespace:MauiTestOrionDB.Models"
+    Title="Productos">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Nuevo" AutomationId="Nuevo" Clicked="OnNuevo" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+        <SearchBar x:Name="Buscar" Placeholder="Buscar por nombre, código o categoría…" TextChanged="OnBuscar" />
+        <RefreshView x:Name="Refresh" Grid.Row="1" Refreshing="OnRefrescar">
+            <CollectionView x:Name="Lista" SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin productos. Toca «Nuevo» para agregar uno." HorizontalOptions="Center" Margin="0,40" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="m:Producto">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Eliminar" BackgroundColor="#DC2626" Invoked="OnEliminar" />
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <Grid Padding="16,12" ColumnDefinitions="*,Auto" ColumnSpacing="12" BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray950}}">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnEditar" />
+                                </Grid.GestureRecognizers>
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" />
+                                    <Label Text="{Binding Detalle}" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding ExistenciaTexto}" FontSize="13" TextColor="{StaticResource Gray500}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding PrecioTexto}" FontSize="17" FontAttributes="Bold"
+                                       VerticalOptions="Center" TextColor="{StaticResource Primary}" />
+                            </Grid>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

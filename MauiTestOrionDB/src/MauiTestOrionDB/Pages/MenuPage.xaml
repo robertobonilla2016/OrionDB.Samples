@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiTestOrionDB.Pages.MenuPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Inicio">
+
+    <ContentPage.Resources>
+        <Style x:Key="Tile" TargetType="Border">
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+            <Setter Property="MinimumHeightRequest" Value="130" />
+        </Style>
+        <Style x:Key="TileTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+        <Style x:Key="TileCount" TargetType="Label">
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Label Text="Menú principal" FontSize="24" FontAttributes="Bold" />
+            <Label Text="Elige un catálogo para ver, crear, editar o eliminar registros." TextColor="{StaticResource Gray500}" />
+
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                <Border Style="{StaticResource Tile}" BackgroundColor="#512BD4" AutomationId="TileCategorias">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTile" CommandParameter="categorias" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Categorías" Style="{StaticResource TileTitle}" />
+                        <Label x:Name="CategoriasCount" Text="–" Style="{StaticResource TileCount}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="#0F7B6C" AutomationId="TileProductos">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTile" CommandParameter="productos" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Productos" Style="{StaticResource TileTitle}" />
+                        <Label x:Name="ProductosCount" Text="–" Style="{StaticResource TileCount}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Style="{StaticResource Tile}" BackgroundColor="#C2410C" AutomationId="TileClientes">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTile" CommandParameter="clientes" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Clientes" Style="{StaticResource TileTitle}" />
+                        <Label x:Name="ClientesCount" Text="–" Style="{StaticResource TileCount}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tile}" BackgroundColor="#1D4ED8" AutomationId="TileProveedores">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTile" CommandParameter="proveedores" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Proveedores" Style="{StaticResource TileTitle}" />
+                        <Label x:Name="ProveedoresCount" Text="–" Style="{StaticResource TileCount}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label x:Name="RutaLabel" FontSize="12" TextColor="{StaticResource Gray500}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
